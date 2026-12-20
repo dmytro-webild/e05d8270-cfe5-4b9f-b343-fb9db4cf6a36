@@ -14,9 +14,10 @@ type NavbarHairlineRingProps = {
 
 const defaultLinks: NavLink[] = [
   { text: "Work", href: "#work" },
+  { text: "Jabril", href: "#jabril" },
   { text: "Photography", href: "#photography" },
   { text: "Films", href: "#films" },
-  { text: "Jabril", href: "#jabril" },
+  { text: "Process", href: "#process" },
   { text: "Services", href: "#services" },
   { text: "Contact", href: "#contact" },
 ];

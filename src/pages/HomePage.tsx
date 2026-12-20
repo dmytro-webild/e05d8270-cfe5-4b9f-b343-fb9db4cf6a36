@@ -1,11 +1,11 @@
 import HeroWordmarkDial from "@/components/sections/hero/HeroWordmarkDial";
 import ProductPartsLedger from "@/components/sections/product/ProductPartsLedger";
-import FeaturesCalloutWatch from "@/components/sections/features/FeaturesCalloutWatch";
-import GallerySinglePart from "@/components/sections/gallery/GallerySinglePart";
-import FeaturesVerticalWordmark from "@/components/sections/features/FeaturesVerticalWordmark";
-import PricingAxisColumns from "@/components/sections/pricing/PricingAxisColumns";
-import TestimonialAxisCounter from "@/components/sections/testimonial/TestimonialAxisCounter";
-import ContactAnchorDetails from "@/components/sections/contact/ContactAnchorDetails";
+import FounderSection from "@/components/sections/about/FounderSection";
+import PhotographyGallery from "@/components/sections/gallery/PhotographyGallery";
+import CinematographySection from "@/components/sections/films/CinematographySection";
+import CreativeProcessSection from "@/components/sections/process/CreativeProcessSection";
+import ServicesSection from "@/components/sections/services/ServicesSection";
+import ContactFormSection from "@/components/sections/contact/ContactFormSection";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import ModelStage from "@/components/kit/ModelStage";
 import CinemaCamera from "@/components/models/CinemaCamera";
@@ -15,7 +15,7 @@ export default function HomePage() {
     <>
       <ScrollToneBackdrop />
 
-      {/* Persistent 3D Cinema Camera Stage with Exposed Lens */}
+      {/* Persistent 3D Cinema Camera Stage */}
       <ModelStage
         model={<CinemaCamera />}
         scale={1.85}
@@ -50,46 +50,18 @@ export default function HomePage() {
         />
       </div>
 
-      {/* 3. PHOTOGRAPHY PORTFOLIO */}
-      <div id="photography" data-webild-section="GallerySinglePart" data-webild-section-id="GallerySinglePart-1" data-section="photography">
-        <GallerySinglePart
-          counter="01 // PHOTOGRAPHY"
-          title="STILLS WITH INTENTION"
-          script="PHOTOGRAPHY PORTFOLIO"
-          description="Capturing emotion, raw light, and distinct human character. Every image is color-graded with precision."
-          model={{
-            rx: -10,
-            ry: 290,
-            scale: 0.85,
-            x: 0.35,
-          }}
-          media="model"
-        />
-      </div>
-
-      {/* 4. FILMS & CINEMATOGRAPHY */}
-      <div id="films" data-webild-section="FeaturesVerticalWordmark" data-webild-section-id="FeaturesVerticalWordmark-1" data-section="films">
-        <FeaturesVerticalWordmark
-          title="FILMS & CINEMATOGRAPHY"
-          script="02 // CINEMATIC MOTION"
-          model={{
-            rx: 15,
-            ry: 420,
-            scale: 0.8,
-            x: -0.35,
-          }}
-          media="model"
-        />
-      </div>
-
-      {/* 5. JABRIL ROWE / ABOUT */}
-      <div id="jabril" data-webild-section="FeaturesCalloutWatch" data-webild-section-id="FeaturesCalloutWatch-1" data-section="jabril">
-        <FeaturesCalloutWatch
-          script="03 // FOUNDER & CREATIVE DIRECTOR"
-          title="CREATIVITY HAS NO DEFINITION"
+      {/* 3. FOUNDER: JABRIL ROWE (THE EYE BEHIND THE VISION) */}
+      <div id="jabril" data-webild-section="FounderSection" data-webild-section-id="FounderSection-1" data-section="jabril">
+        <FounderSection
+          headline="THE EYE BEHIND THE VISION"
+          name="JABRIL ROWE"
+          label="Founder / Photographer / Filmmaker"
+          bio="Jabril Rowe is the creative force behind Undefined Visuals. Through photography and filmmaking, he transforms moments, ideas, and emotions into imagery that stays with you. His approach puts storytelling, intention, and perspective at the center of every frame."
+          ctaText="WORK WITH JABRIL"
+          ctaHref="#contact"
           model={{
             rx: 5,
-            ry: 510,
+            ry: 290,
             scale: 0.82,
             x: 0.32,
           }}
@@ -97,43 +69,78 @@ export default function HomePage() {
         />
       </div>
 
-      {/* 6. SERVICES & PRODUCTION PACKAGES */}
-      <div id="services" data-webild-section="PricingAxisColumns" data-webild-section-id="PricingAxisColumns-1" data-section="services">
-        <PricingAxisColumns
-          counter="04 // SERVICES & RATES"
-          title="PRODUCTION PACKAGES"
-          description="Tailored creative packages built for visual impact. Inquire for custom scope and availability."
+      {/* 4. PHOTOGRAPHY: MORE THAN A MOMENT */}
+      <div id="photography" data-webild-section="PhotographyGallery" data-webild-section-id="PhotographyGallery-1" data-section="photography">
+        <PhotographyGallery
+          counter="01 // PHOTOGRAPHY"
+          headline="MORE THAN A MOMENT"
+          description="Capturing emotion, raw light, and distinct human character. Every image is color-graded with precision."
           model={{
-            rx: -15,
-            ry: 600,
-            scale: 0.75,
+            rx: -10,
+            ry: 400,
+            scale: 0.85,
             x: -0.35,
           }}
           media="model"
         />
       </div>
 
-      {/* 7. CLIENT TESTIMONIALS */}
-      <div id="testimonials" data-webild-section="TestimonialAxisCounter" data-webild-section-id="TestimonialAxisCounter-1" data-section="testimonials">
-        <TestimonialAxisCounter
-          script="05 // CLIENT PERSPECTIVES"
+      {/* 5. CINEMATOGRAPHY: STORIES IN MOTION */}
+      <div id="films" data-webild-section="CinematographySection" data-webild-section-id="CinematographySection-1" data-section="films">
+        <CinematographySection
+          counter="02 // CINEMATOGRAPHY"
+          headline="STORIES IN MOTION"
+          description="Visual stories built on motion, pace, and conviction. Prioritizing genuine storytelling and atmospheric visuals."
           model={{
-            rx: 10,
-            ry: 690,
-            scale: 0.78,
+            rx: 15,
+            ry: 510,
+            scale: 0.8,
+            x: 0.35,
           }}
           media="model"
         />
       </div>
 
-      {/* 8. CONTACT & INQUIRIES */}
-      <div id="contact" data-webild-section="ContactAnchorDetails" data-webild-section-id="ContactAnchorDetails-1" data-section="contact">
-        <ContactAnchorDetails
-          title="LET'S CREATE"
-          script="06 // INQUIRIES & BOOKING"
+      {/* 6. CREATIVE PROCESS: FROM VISION TO FRAME */}
+      <div id="process" data-webild-section="CreativeProcessSection" data-webild-section-id="CreativeProcessSection-1" data-section="process">
+        <CreativeProcessSection
+          counter="03 // CREATIVE PROCESS"
+          headline="FROM VISION TO FRAME"
+          model={{
+            rx: -8,
+            ry: 610,
+            scale: 0.82,
+            x: -0.3,
+          }}
+          media="model"
+        />
+      </div>
+
+      {/* 7. SERVICES: OUR SERVICES */}
+      <div id="services" data-webild-section="ServicesSection" data-webild-section-id="ServicesSection-1" data-section="services">
+        <ServicesSection
+          counter="04 // SERVICES"
+          headline="OUR SERVICES"
+          description="Tailored visual solutions built for emotional impact and aesthetic rigor. Inquire for scope and availability."
+          model={{
+            rx: -15,
+            ry: 710,
+            scale: 0.75,
+            x: 0.32,
+          }}
+          media="model"
+        />
+      </div>
+
+      {/* 8. CONTACT: YOUR STORY STARTS HERE */}
+      <div id="contact" data-webild-section="ContactFormSection" data-webild-section-id="ContactFormSection-1" data-section="contact">
+        <ContactFormSection
+          counter="05 // INQUIRIES & BOOKING"
+          headline="YOUR STORY STARTS HERE"
+          description="Ready to create visual imagery without limits? Fill out the form below with your project concept, target dates, and scope."
           model={{
             rx: -12,
-            ry: 780,
+            ry: 810,
             scale: 0.78,
           }}
           media="model"
