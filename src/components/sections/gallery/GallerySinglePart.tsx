@@ -28,8 +28,8 @@ const defaultPhotos: PhotoItem[] = [
   {
     title: "Shadow & Luminescence",
     category: "Fashion Editorial",
-    imageSrc: "https://images.pexels.com/photos/291650/pexels-photo-291650.jpeg?auto=compress&w=1200",
-    imageAlt: "High-fashion portrait with dramatic chiaroscuro lighting",
+    imageSrc: "https://img.b2bpic.net/free-photo/front-view-unknown-man-posing-with-blue-background_23-2149417594.jpg",
+    imageAlt: "Front view unknown man posing with blue background",
   },
   {
     title: "Chromatic Monolith",
@@ -40,8 +40,8 @@ const defaultPhotos: PhotoItem[] = [
   {
     title: "Raw Expression",
     category: "Portraiture",
-    imageSrc: "https://images.pexels.com/photos/2376997/pexels-photo-2376997.jpeg?auto=compress&w=1200",
-    imageAlt: "Intense black and white portrait capture",
+    imageSrc: "https://img.b2bpic.net/free-photo/black-white-portrait-bearded-man_250224-334.jpg",
+    imageAlt: "Black and white portrait of bearded man",
   },
 ];
 
