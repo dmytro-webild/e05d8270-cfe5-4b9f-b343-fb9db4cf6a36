@@ -4,13 +4,21 @@ import FooterWordmark from "@/components/sections/footer/FooterWordmark";
 
 export default function Layout() {
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="outline" data-card="hairline" data-pattern="none">
+    <div className="relative isolate min-h-svh flex flex-col bg-[#080808] text-foreground" data-button="outline" data-card="hairline" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarHairlineRing
           brand="UNDEFINED VISUALS"
+          links={[
+            { text: "Work", href: "#work" },
+            { text: "Photography", href: "#photography" },
+            { text: "Films", href: "#films" },
+            { text: "Jabril", href: "#jabril" },
+            { text: "Services", href: "#services" },
+            { text: "Contact", href: "#contact" },
+          ]}
           button={{
             text: "LET'S CREATE",
-            href: "#contact"
+            href: "#contact",
           }}
         />
       </header>
@@ -24,70 +32,66 @@ export default function Layout() {
           fit
           columns={[
             {
-              title: "Explore",
+              title: "Portfolio",
               links: [
                 {
                   text: "Featured Work",
-                  href: "#profile"
+                  href: "#work",
                 },
                 {
-                  text: "Our Specialties",
-                  href: "#finishes"
+                  text: "Photography Stills",
+                  href: "#photography",
                 },
                 {
-                  text: "About Jabril",
-                  href: "#details"
-                }
-              ]
+                  text: "Cinematic Films",
+                  href: "#films",
+                },
+              ],
             },
             {
-              title: "Services",
+              title: "Studio",
               links: [
                 {
-                  text: "Photography",
-                  href: "#finishes"
+                  text: "About Jabril Rowe",
+                  href: "#jabril",
                 },
                 {
-                  text: "Videography",
-                  href: "#finishes"
+                  text: "Services & Rates",
+                  href: "#services",
                 },
                 {
-                  text: "Creative Production",
-                  href: "#finishes"
-                }
-              ]
+                  text: "Inquiries & Booking",
+                  href: "#contact",
+                },
+              ],
             },
             {
               title: "Connect",
               links: [
                 {
-                  text: "jabril@undefinedvisuals.com",
-                  href: "mailto:jabril@undefinedvisuals.com"
-                },
-                {
-                  text: "Start a Project",
-                  href: "#contact"
+                  text: "Inquire via Form",
+                  href: "#contact",
                 },
                 {
                   text: "Instagram",
-                  href: "#"
-                }
-              ]
-            }
+                  href: "#",
+                },
+              ],
+            },
           ]}
           bottomLinks={[
             {
-              text: "© 2026 Undefined Visuals",
-              href: "#hero"
+              text: "© 2026 Undefined Visuals. Founded by Jabril Rowe.",
+              href: "#hero",
             },
             {
               text: "Privacy Policy",
-              href: "#"
+              href: "#",
             },
             {
               text: "Terms of Service",
-              href: "#"
-            }
+              href: "#",
+            },
           ]}
         />
       </footer>

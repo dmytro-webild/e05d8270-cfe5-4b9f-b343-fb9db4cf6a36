@@ -25,7 +25,7 @@ type FooterWordmarkProps = {
 const ease: [number, number, number, number] = [0.215, 0.61, 0.355, 1];
 
 const FooterWordmark = ({
-  title = "FS 60P",
+  title = "UNDEFINED VISUALS",
   logoSrc,
   columns = [],
   bottomLinks = [],
