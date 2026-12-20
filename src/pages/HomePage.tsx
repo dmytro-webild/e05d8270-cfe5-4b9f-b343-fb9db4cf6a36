@@ -8,308 +8,135 @@ import TestimonialAxisCounter from "@/components/sections/testimonial/Testimonia
 import ContactAnchorDetails from "@/components/sections/contact/ContactAnchorDetails";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import ModelStage from "@/components/kit/ModelStage";
-import LoaderRingProgress from "@/components/loaders/LoaderRingProgress";
+import CinemaCamera from "@/components/models/CinemaCamera";
 
 export default function HomePage() {
   return (
     <>
-      <ScrollToneBackdrop
+      <ScrollToneBackdrop />
 
-      />
-
+      {/* Persistent 3D Cinema Camera Stage with Exposed Lens */}
       <ModelStage
-        src="https://storage.googleapis.com/webild/default/models/rev-camera/model.2ff7b8bc68ec.glb"
-        scale={1.9}
+        model={<CinemaCamera />}
+        scale={1.85}
       />
 
-      <LoaderRingProgress
-
-      />
-
+      {/* 1. HERO SECTION */}
       <div id="hero" data-webild-section="HeroWordmarkDial" data-webild-section-id="HeroWordmarkDial-1" data-section="hero">
         <HeroWordmarkDial
-          title="UV 8K"
-          modelPose={{}}
-          colorLabel="Finish"
-          items={[
-            {
-              name: "Obsidian Black"
-            }
-          ]}
-          modelLabel="Sensor"
-          model="8K-RAW"
-          introDelay={2.6}
-          media="model"
-          productImageAlt="Professional cinema camera setup with prime lens in a dark studio setting"
+          title="UNDEFINED VISUALS"
+          subtitle="CREATIVITY HAS NO DEFINITION."
+          support="Photography. Cinematography. Stories without limits."
+          exploreText="EXPLORE THE WORK"
+          exploreHref="#work"
+          createText="CREATE WITH JABRIL"
+          createHref="#contact"
         />
       </div>
 
-      <div id="parts" data-webild-section="ProductPartsLedger" data-webild-section-id="ProductPartsLedger-1" data-section="parts">
+      {/* 2. FEATURED WORK: BEYOND THE FRAME */}
+      <div id="work" data-webild-section="ProductPartsLedger" data-webild-section-id="ProductPartsLedger-1" data-section="work">
         <ProductPartsLedger
-          label="SPECS"
-          title="CINEMA"
-          items={[
-            {
-              title: "Sensor System",
-              type: "Hardware",
-              value: "8K Full"
-            },
-            {
-              title: "Color Profile",
-              type: "Digital",
-              value: "16-Bit RAW"
-            },
-            {
-              title: "Dynamic Range",
-              type: "Optics",
-              value: "16+ Stops"
-            },
-            {
-              title: "Frame Rate",
-              type: "Performance",
-              value: "120 FPS"
-            },
-            {
-              title: "Lens Mount",
-              type: "Hardware",
-              value: "PL Mount"
-            },
-            {
-              title: "Audio Capture",
-              type: "Sound",
-              value: "4-Channel"
-            },
-            {
-              title: "Color Space",
-              type: "Grading",
-              value: "Log Gamma"
-            },
-            {
-              title: "Master Format",
-              type: "Delivery",
-              value: "ProRes 4K"
-            }
-          ]}
+          label="FEATURED WORK"
+          title="BEYOND THE FRAME"
+          description="A curated selection of cinematic motion, high-end editorial stills, and visual storytelling by Jabril Rowe."
+          model={{
+            rx: 12,
+            ry: 160,
+            scale: 0.8,
+            x: -0.32,
+          }}
+          media="model"
+        />
+      </div>
+
+      {/* 3. PHOTOGRAPHY PORTFOLIO */}
+      <div id="photography" data-webild-section="GallerySinglePart" data-webild-section-id="GallerySinglePart-1" data-section="photography">
+        <GallerySinglePart
+          counter="01 // PHOTOGRAPHY"
+          title="STILLS WITH INTENTION"
+          script="PHOTOGRAPHY PORTFOLIO"
+          description="Capturing emotion, raw light, and distinct human character. Every image is color-graded with precision."
+          model={{
+            rx: -10,
+            ry: 290,
+            scale: 0.85,
+            x: 0.35,
+          }}
+          media="model"
+        />
+      </div>
+
+      {/* 4. FILMS & CINEMATOGRAPHY */}
+      <div id="films" data-webild-section="FeaturesVerticalWordmark" data-webild-section-id="FeaturesVerticalWordmark-1" data-section="films">
+        <FeaturesVerticalWordmark
+          title="FILMS & CINEMATOGRAPHY"
+          script="02 // CINEMATIC MOTION"
+          model={{
+            rx: 15,
+            ry: 420,
+            scale: 0.8,
+            x: -0.35,
+          }}
+          media="model"
+        />
+      </div>
+
+      {/* 5. JABRIL ROWE / ABOUT */}
+      <div id="jabril" data-webild-section="FeaturesCalloutWatch" data-webild-section-id="FeaturesCalloutWatch-1" data-section="jabril">
+        <FeaturesCalloutWatch
+          script="03 // FOUNDER & CREATIVE DIRECTOR"
+          title="CREATIVITY HAS NO DEFINITION"
+          model={{
+            rx: 5,
+            ry: 510,
+            scale: 0.82,
+            x: 0.32,
+          }}
+          media="model"
+        />
+      </div>
+
+      {/* 6. SERVICES & PRODUCTION PACKAGES */}
+      <div id="services" data-webild-section="PricingAxisColumns" data-webild-section-id="PricingAxisColumns-1" data-section="services">
+        <PricingAxisColumns
+          counter="04 // SERVICES & RATES"
+          title="PRODUCTION PACKAGES"
+          description="Tailored creative packages built for visual impact. Inquire for custom scope and availability."
           model={{
             rx: -15,
-            ry: 380,
-            scale: 0.75
+            ry: 600,
+            scale: 0.75,
+            x: -0.35,
           }}
           media="model"
-          productImageSrc="https://img.b2bpic.net/free-photo/professional-movie-camera-lens-movie-set_1268-15952.jpg"
-          productImageAlt="Professional movie camera lens on a movie set"
         />
       </div>
 
-      <div id="details" data-webild-section="FeaturesCalloutWatch" data-webild-section-id="FeaturesCalloutWatch-1" data-section="details">
-        <FeaturesCalloutWatch
-          items={[
-            {
-              title: "Intention & Emotion",
-              description: "Every shot is crafted with purpose to evoke genuine feeling and lasting impact."
-            },
-            {
-              title: "Cinematic Storytelling",
-              description: "Framing, lighting, and pacing tuned to create high-end visual narratives."
-            },
-            {
-              title: "Uncompromising Quality",
-              description: "Precision focus and high-definition capture from concept to final edit."
-            }
-          ]}
-          model={{
-            ry: 360,
-            radius: 5.5,
-            scale: 0.7,
-            sm: {
-              radius: 8,
-              scale: 0.8
-            }
-          }}
-          media="model"
-          productImageSrc="https://img.b2bpic.net/free-photo/man-filming-with-professional-camera-new-movie_23-2149066387.jpg"
-          productImageAlt="Man filming with a professional camera for a new movie"
-        />
-      </div>
-
-      <div id="profile" data-webild-section="GallerySinglePart" data-webild-section-id="GallerySinglePart-1" data-section="profile">
-        <GallerySinglePart
-          counter="01 / 07"
-          title="Fashion Editorial"
-          description="High contrast editorial photography capturing raw emotion and cinematic lighting in every single frame."
-          model={{
-            ry: 360,
-            rz: -90,
-            rx: -108,
-            radius: 4,
-            scale: 2.1,
-            y: -0.45,
-            sm: {
-              radius: 6,
-              scale: 1.3,
-              y: -0.3
-            }
-          }}
-          media="image"
-          productImageSrc="https://img.b2bpic.net/free-photo/close-up-portrait-charming-elegant-girl-with-long-dark-hair-is-holding-retro-camera-smiling-beige-background_291650-2373.jpg"
-          productImageAlt="Close up portrait of charming elegant girl with long dark hair is holding retro camera and smiling over beige background"
-        />
-      </div>
-
-      <div id="finishes" data-webild-section="FeaturesVerticalWordmark" data-webild-section-id="FeaturesVerticalWordmark-1" data-section="finishes">
-        <FeaturesVerticalWordmark
-          title="FILM"
-          items={[
-            {
-              title: "Visual Storytelling",
-              description: "Every frame holds intention and emotion. We capture raw energy and fine details that make moments unforgettable."
-            },
-            {
-              title: "Cinematic Production",
-              description: "From initial concept to final color cut, our tailored filmmaking process brings bold creative visions to life in full motion."
-            }
-          ]}
-          model={{
-            ry: 360
-          }}
-          media="image"
-          productImageAlt="Professional cinema camera setup on dark film studio production set"
-        />
-      </div>
-
-      <div id="pricing" data-webild-section="PricingAxisColumns" data-webild-section-id="PricingAxisColumns-1" data-section="pricing">
-        <PricingAxisColumns
-          counter="03 RATES"
-          title="Packages"
-          description="Custom visual packages for frame, film, and complete creative storytelling."
-          items={[
-            {
-              name: "Photo",
-              price: "Inquire",
-              features: [
-                "Stills with intention",
-                "Full color grading",
-                "High-res deliverables"
-              ],
-              button: {
-                text: "Start Project",
-                href: "#contact"
-              }
-            },
-            {
-              name: "Film",
-              price: "Inquire",
-              features: [
-                "Cinematic 8K capture",
-                "Concept to final cut",
-                "Sound design & mix"
-              ],
-              button: {
-                text: "Start Project",
-                href: "#contact"
-              }
-            },
-            {
-              name: "Creative",
-              price: "Custom",
-              features: [
-                "Photo & film suite",
-                "Creative direction",
-                "Complete visual story"
-              ],
-              button: {
-                text: "Start Project",
-                href: "#contact"
-              }
-            }
-          ]}
-          model={{
-            rx: -27,
-            ry: 360,
-            radius: 7,
-            scale: 0.85,
-            sm: {
-              radius: 9
-            }
-          }}
-          media="image"
-        />
-      </div>
-
+      {/* 7. CLIENT TESTIMONIALS */}
       <div id="testimonials" data-webild-section="TestimonialAxisCounter" data-webild-section-id="TestimonialAxisCounter-1" data-section="testimonials">
         <TestimonialAxisCounter
-          items={[
-            {
-              quote: "Jabril captured our brand vision with incredible emotion and cinematic flair.",
-              name: "Ethan Ramirez",
-              role: "Commercial Client"
-            },
-            {
-              quote: "Every frame held intentional light and story. Undefined Visuals elevated our film.",
-              name: "Lauren Patel",
-              role: "Campaign Client"
-            },
-            {
-              quote: "Working with Jabril was seamless. The final visual cut exceeded all expectations.",
-              name: "Caleb Henderson",
-              role: "Documentary Client"
-            },
-            {
-              quote: "The atmospheric detail and mood in our video production were unmatched.",
-              name: "Rachel Reid",
-              role: "Creative Client"
-            }
-          ]}
+          script="05 // CLIENT PERSPECTIVES"
           model={{
-            ry: 380,
-            rx: -15,
-            radius: 7,
-            scale: 0.75,
-            sm: {
-              radius: 9
-            }
+            rx: 10,
+            ry: 690,
+            scale: 0.78,
           }}
-          media="image"
+          media="model"
         />
       </div>
 
+      {/* 8. CONTACT & INQUIRIES */}
       <div id="contact" data-webild-section="ContactAnchorDetails" data-webild-section-id="ContactAnchorDetails-1" data-section="contact">
         <ContactAnchorDetails
-          title="Get In Touch"
+          title="LET'S CREATE"
+          script="06 // INQUIRIES & BOOKING"
           model={{
-            ry: 380,
-            rx: -15,
-            radius: 6,
-            scale: 0.77
+            rx: -12,
+            ry: 780,
+            scale: 0.78,
           }}
-          media="image"
-          details={[
-            {
-              label: "Founder",
-              value: "Jabril Rowe"
-            },
-            {
-              label: "Email",
-              value: "contact@undefinedvisuals.com",
-              href: "mailto:contact@undefinedvisuals.com"
-            },
-            {
-              label: "Phone",
-              value: "+1 (310) 853-2041",
-              href: "tel:+13108532041"
-            },
-            {
-              label: "Location",
-              value: "Los Angeles & Worldwide"
-            }
-          ]}
-          nameLabel="Your Name"
-          emailLabel="Email Address"
-          messageLabel="Project Details"
-          submitText="Inquire Now"
-          successText="Thank you. We will respond within 24 hours."
-          sendingText="Sending..."
-          errorText="Something went wrong. Please try again."
+          media="model"
         />
       </div>
     </>
