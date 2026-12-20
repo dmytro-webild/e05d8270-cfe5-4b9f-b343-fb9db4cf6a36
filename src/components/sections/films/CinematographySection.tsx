@@ -40,7 +40,7 @@ const defaultFilms: FilmTile[] = [
     description: "Atmospheric narrative cuts, rhythmic camera motion, and intentional lighting design by Jabril Rowe.",
     thumbnailSrc: "https://img.b2bpic.net/free-photo/back-view-man-developing-photos_23-2149893822.jpg",
     thumbnailAlt: "Back view man developing photos",
-    videoSrc: "https://videos.pexels.com/video-files/40923817/17497456_1280_720_60fps.mp4",
+    videoSrc: "https://videos.pexels.com/video-files/40923817/17497456_1280_720_60fps.mp4#_wi=1",
     placeholderTag: "FEATURED SHOWREEL // JABRIL ROWE ARCHIVE",
   },
   {
@@ -62,7 +62,7 @@ const defaultFilms: FilmTile[] = [
     description: "Authentic character portraits and observational documentary cinematography.",
     thumbnailSrc: "https://img.b2bpic.net/free-photo/close-up-reporter-preparing-interview_23-2149183605.jpg",
     thumbnailAlt: "Close up on reporter preparing for an interview",
-    videoSrc: "https://videos.pexels.com/video-files/40923817/17497456_1280_720_60fps.mp4",
+    videoSrc: "https://videos.pexels.com/video-files/40923817/17497456_1280_720_60fps.mp4#_wi=2",
     placeholderTag: "DOCUMENTARY FRAME // JABRIL ROWE ARCHIVE",
   },
 ];
