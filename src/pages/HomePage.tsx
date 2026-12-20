@@ -8,17 +8,15 @@ import ServicesSection from "@/components/sections/services/ServicesSection";
 import ContactFormSection from "@/components/sections/contact/ContactFormSection";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import ModelStage from "@/components/kit/ModelStage";
-import CinemaCamera from "@/components/models/CinemaCamera";
 
 export default function HomePage() {
   return (
     <>
       <ScrollToneBackdrop />
 
-      {/* Persistent 3D Cinema Camera Stage */}
+      {/* Persistent 3D Sony Camera Stage */}
       <ModelStage
-        model={<CinemaCamera />}
-        scale={1.85}
+        src="https://storage.googleapis.com/webild/default/models/rev-camera/model.2ff7b8bc68ec.glb"
       />
 
       {/* 1. HERO SECTION */}

@@ -51,106 +51,130 @@ export default function HeroWordmarkDial({
   return (
     <section
       id={id}
-      data-model='[{"x":0.24,"y":0,"ry":-20,"rx":8,"scale":1.05,"sm":{"x":0,"y":-0.12,"scale":0.85}}]'
+      data-model='[{"rx":6,"ry":-25,"scale":0.92,"sm":{"rx":4,"ry":-15,"scale":0.72}}]'
       aria-label="Undefined Visuals Hero"
       className={cn(
-        "relative flex min-h-[90svh] w-full flex-col justify-between overflow-hidden bg-[#080808] px-[var(--gutter)] pb-12 pt-28 text-foreground lg:min-h-svh lg:py-32",
+        "relative flex min-h-[90svh] w-full flex-col justify-center overflow-hidden bg-[#080808] px-[var(--gutter)] py-20 text-foreground lg:min-h-svh lg:py-24",
         className
       )}
     >
-      {/* Background Red Rim Light Lens Glow */}
+      {/* Ambient Red Rim Light Glow */}
       <motion.div
         initial={reduce ? false : { opacity: 0, scale: 0.8 }}
         animate={show({ opacity: 1, scale: 1 })}
         transition={{ duration: 1.8, ease: CUBIC }}
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 size-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-[#c8102e]/18 via-[#c8102e]/5 to-transparent blur-3xl lg:size-[48rem]"
+        className="pointer-events-none absolute left-3/4 top-1/2 -z-10 size-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-radial from-[#c8102e]/22 via-[#c8102e]/6 to-transparent blur-3xl lg:size-[44rem]"
       />
 
-      {/* Decorative Focus Reticle & Subtle Grid */}
+      {/* Decorative Status Accent */}
       <div className="pointer-events-none absolute inset-0 -z-10 opacity-20">
-        <div className="absolute left-8 top-28 flex items-center gap-2 font-mono text-[10px] tracking-widest text-[#c8102e]">
+        <div className="absolute left-6 sm:left-12 top-24 flex items-center gap-2 font-mono text-[10px] tracking-widest text-[#c8102e]">
           <span className="inline-block size-1.5 rounded-full bg-[#ed1c24] animate-pulse" />
           REC // VISUALS
         </div>
       </div>
 
-      {/* 3D Model Anchor */}
-      <div
-        data-model-anchor
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 z-10 size-72 -translate-x-1/2 -translate-y-1/2 lg:size-[34rem]"
-      />
+      {/* Two-Column Hero Container (Left 55%, Right 45%) */}
+      <div className="relative z-20 mx-auto flex w-full max-w-[var(--max-w)] flex-col justify-center gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+        
+        {/* LEFT COLUMN: 55% Width */}
+        <div className="flex flex-col justify-center gap-8 lg:w-[55%]">
+          {/* Subtitle Above Headline */}
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            animate={show({ opacity: 1, y: 0 })}
+            transition={{ duration: 1, ease: EXPO, delay: 0.1 }}
+            className="flex items-center gap-3 border-l-2 border-[#c8102e] pl-4"
+          >
+            <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#ed1c24] font-medium">
+              {subtitle}
+            </span>
+          </motion.div>
 
-      {/* Main Editorial Hero Content */}
-      <div className="relative z-20 mx-auto flex w-full max-w-[var(--max-w)] flex-col justify-between gap-12 lg:gap-16">
-        {/* Subtitle Line */}
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          animate={show({ opacity: 1, y: 0 })}
-          transition={{ duration: 1, ease: EXPO, delay: 0.1 }}
-          className="flex items-center gap-3 border-l-2 border-[#c8102e] pl-4"
-        >
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#ed1c24]">
-            {subtitle}
-          </span>
-        </motion.div>
+          {/* Large Editorial Headline */}
+          <div className="flex flex-col select-none">
+            <h1 className="text-[length:max(3.8rem,11vw)] lg:text-[length:max(4.5rem,7.5vw)] font-light leading-[0.85] tracking-tight text-[#f5f5f5] uppercase [font-family:var(--font-heading)]">
+              <motion.span
+                initial={reduce ? false : { opacity: 0, y: 30 }}
+                animate={show({ opacity: 1, y: 0 })}
+                transition={{ duration: 1.1, ease: EXPO, delay: 0.2 }}
+                className="block text-[#f5f5f5]"
+              >
+                UNDEFINED
+              </motion.span>
+              <motion.span
+                initial={reduce ? false : { opacity: 0, y: 30 }}
+                animate={show({ opacity: 1, y: 0 })}
+                transition={{ duration: 1.1, ease: EXPO, delay: 0.3 }}
+                className="block bg-gradient-to-r from-white via-neutral-200 to-neutral-400 bg-clip-text text-transparent"
+              >
+                VISUALS
+              </motion.span>
+            </h1>
+          </div>
 
-        {/* Giant Editorial Typography */}
-        <div className="flex flex-col select-none">
-          <h1 className="text-[length:max(4.5rem,15vw)] font-light leading-[0.82] tracking-tight text-foreground uppercase [font-family:var(--font-heading)]">
-            <motion.span
-              initial={reduce ? false : { opacity: 0, y: 40 }}
-              animate={show({ opacity: 1, y: 0 })}
-              transition={{ duration: 1.2, ease: EXPO, delay: 0.2 }}
-              className="block"
-            >
-              UNDEFINED
-            </motion.span>
-            <motion.span
-              initial={reduce ? false : { opacity: 0, y: 40 }}
-              animate={show({ opacity: 1, y: 0 })}
-              transition={{ duration: 1.2, ease: EXPO, delay: 0.3 }}
-              className="block bg-gradient-to-r from-white via-neutral-200 to-neutral-400 bg-clip-text text-transparent"
-            >
-              VISUALS
-            </motion.span>
-          </h1>
-        </div>
-
-        {/* Support & Action CTAs */}
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 20 }}
-          animate={show({ opacity: 1, y: 0 })}
-          transition={{ duration: 1, ease: EXPO, delay: 0.4 }}
-          className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
-        >
-          <p className="max-w-md text-base text-neutral-400 font-sans leading-relaxed">
+          {/* Support Copy */}
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 20 }}
+            animate={show({ opacity: 1, y: 0 })}
+            transition={{ duration: 1, ease: EXPO, delay: 0.4 }}
+            className="max-w-md text-sm sm:text-base text-neutral-400 font-sans leading-relaxed"
+          >
             {support}
-          </p>
+          </motion.p>
 
-          <div className="flex flex-wrap items-center gap-4">
+          {/* Action CTAs */}
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 20 }}
+            animate={show({ opacity: 1, y: 0 })}
+            transition={{ duration: 1, ease: EXPO, delay: 0.5 }}
+            className="flex flex-wrap items-center gap-4 pt-2"
+          >
             <a
               href={exploreHref}
-              className="btn-primary group relative inline-flex items-center gap-3 px-6 py-3 bg-[#c8102e] text-white rounded-full text-xs tracking-wider uppercase font-mono font-medium transition-transform duration-300 hover:scale-105 hover:bg-[#ed1c24]"
+              className="btn-primary group relative inline-flex items-center gap-3 px-6 py-3.5 bg-[#c8102e] text-white rounded-full text-xs tracking-wider uppercase font-mono font-medium transition-all duration-300 hover:scale-105 hover:bg-[#ed1c24] hover:shadow-[0_0_24px_rgba(200,16,46,0.5)]"
             >
               <span>{exploreText}</span>
               <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
             </a>
             <a
               href={createHref}
-              className="btn-secondary group inline-flex items-center gap-3 px-6 py-3 border border-neutral-800 text-neutral-200 rounded-full text-xs tracking-wider uppercase font-mono font-medium hover:border-neutral-500 hover:text-white transition-colors duration-300"
+              className="btn-secondary group inline-flex items-center gap-3 px-6 py-3.5 border border-neutral-800 bg-[#151515]/60 text-neutral-200 rounded-full text-xs tracking-wider uppercase font-mono font-medium hover:border-[#c8102e] hover:text-white transition-all duration-300 hover:scale-105"
             >
               <span>{createText}</span>
             </a>
+          </motion.div>
+        </div>
+
+        {/* RIGHT COLUMN: 45% Width - Dedicated 3D Sony Camera Anchor */}
+        <div className="relative flex w-full items-center justify-center lg:w-[45%]">
+          {/* Subtle Frame & Rim Lighting Highlight behind Camera Anchor */}
+          <div className="relative flex h-[22rem] w-full max-w-lg items-center justify-center rounded-2xl border border-neutral-900/60 bg-[#151515]/30 p-6 backdrop-blur-sm sm:h-[26rem] lg:h-[32rem]">
+            {/* Cinematic Red Rim Backlight */}
+            <div className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-tr from-[#c8102e]/10 via-transparent to-[#ed1c24]/5 opacity-80" />
+            
+            {/* Corner Crosshair Accents */}
+            <div className="pointer-events-none absolute left-3 top-3 font-mono text-[9px] text-[#c8102e]/50">+[CAM_01]</div>
+            <div className="pointer-events-none absolute right-3 top-3 font-mono text-[9px] text-neutral-600">35MM / FULL FRAME</div>
+            <div className="pointer-events-none absolute bottom-3 left-3 font-mono text-[9px] text-neutral-600">SONY ALPHA</div>
+            <div className="pointer-events-none absolute bottom-3 right-3 font-mono text-[9px] text-[#c8102e]/50">READY</div>
+
+            {/* The 3D Model Target Anchor */}
+            <div
+              data-model-anchor
+              aria-hidden="true"
+              className="pointer-events-none relative size-full max-w-xs max-h-[26rem] sm:max-w-sm lg:max-w-md"
+            />
           </div>
-        </motion.div>
+        </div>
+
       </div>
 
-      {/* Subtle Frame Corner Accent Markers */}
-      <div className="pointer-events-none absolute bottom-4 left-6 font-mono text-[9px] text-neutral-600 uppercase tracking-widest">
+      {/* Footer Details */}
+      <div className="pointer-events-none absolute bottom-4 left-6 sm:left-12 font-mono text-[9px] text-neutral-600 uppercase tracking-widest">
         FOUNDER // JABRIL ROWE
       </div>
-      <div className="pointer-events-none absolute bottom-4 right-6 font-mono text-[9px] text-neutral-600 uppercase tracking-widest">
+      <div className="pointer-events-none absolute bottom-4 right-6 sm:right-12 font-mono text-[9px] text-neutral-600 uppercase tracking-widest">
         LOS ANGELES & WORLDWIDE
       </div>
     </section>
