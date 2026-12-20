@@ -10,9 +10,10 @@ export default function Layout() {
           brand="UNDEFINED VISUALS"
           links={[
             { text: "Work", href: "#work" },
+            { text: "Jabril", href: "#jabril" },
             { text: "Photography", href: "#photography" },
             { text: "Films", href: "#films" },
-            { text: "Jabril", href: "#jabril" },
+            { text: "Process", href: "#process" },
             { text: "Services", href: "#services" },
             { text: "Contact", href: "#contact" },
           ]}
@@ -54,6 +55,10 @@ export default function Layout() {
                 {
                   text: "About Jabril Rowe",
                   href: "#jabril",
+                },
+                {
+                  text: "Creative Process",
+                  href: "#process",
                 },
                 {
                   text: "Services & Rates",
