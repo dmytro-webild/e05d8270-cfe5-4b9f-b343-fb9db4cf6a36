@@ -93,8 +93,8 @@ export default function FeaturesVerticalWordmark({
           {/* Video Placeholder Tile / 3D Model Anchor */}
           <div className="relative aspect-video w-full overflow-hidden border border-neutral-900 bg-[#151515] lg:col-span-6">
             <img
-              src="https://images.pexels.com/photos/3062541/pexels-photo-3062541.jpeg?auto=compress&w=1200"
-              alt="Cinematography camera setup in action on dark film set"
+              src="https://img.b2bpic.net/free-photo/top-view-photo-camera-still-life_23-2150630670.jpg"
+              alt="Top view photo camera still life"
               className="size-full object-cover opacity-80"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-transparent" />
