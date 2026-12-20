@@ -40,7 +40,7 @@ const defaultFilms: FilmTile[] = [
     description: "Atmospheric narrative cuts, rhythmic camera motion, and intentional lighting design by Jabril Rowe.",
     thumbnailSrc: "photo://cinematic camera director setup film production red lighting",
     thumbnailAlt: "Cinematic motion showreel placeholder tile",
-    videoSrc: "video://cinematic showreel camera motion film background",
+    videoSrc: "https://videos.pexels.com/video-files/40923817/17497456_1280_720_60fps.mp4",
     placeholderTag: "FEATURED SHOWREEL // JABRIL ROWE ARCHIVE",
   },
   {
@@ -51,7 +51,7 @@ const defaultFilms: FilmTile[] = [
     description: "High-contrast visual storytelling crafted with cinematic depth and emotional focus.",
     thumbnailSrc: "photo://cinematic dark movie scene moody lighting silhouette",
     thumbnailAlt: "Narrative commercial film placeholder tile",
-    videoSrc: "video://cinematic dark movie scene motion",
+    videoSrc: "https://videos.pexels.com/video-files/9032414/9032414-hd_1280_720_25fps.mp4",
     placeholderTag: "FILM PROJECT // JABRIL ROWE ARCHIVE",
   },
   {
@@ -62,7 +62,7 @@ const defaultFilms: FilmTile[] = [
     description: "Authentic character portraits and observational documentary cinematography.",
     thumbnailSrc: "photo://documentary camera crew filming outdoor natural light",
     thumbnailAlt: "Documentary cinematography placeholder tile",
-    videoSrc: "video://documentary film scene motion",
+    videoSrc: "https://videos.pexels.com/video-files/40923817/17497456_1280_720_60fps.mp4",
     placeholderTag: "DOCUMENTARY FRAME // JABRIL ROWE ARCHIVE",
   },
 ];
