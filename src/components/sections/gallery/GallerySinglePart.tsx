@@ -34,8 +34,8 @@ const defaultPhotos: PhotoItem[] = [
   {
     title: "Chromatic Monolith",
     category: "Architectural & Studio",
-    imageSrc: "https://images.pexels.com/photos/5895627/pexels-photo-5895627.jpeg?auto=compress&w=1200",
-    imageAlt: "Minimalist architectural studio shot with red highlights",
+    imageSrc: "https://img.b2bpic.net/free-photo/handsome-model-posing-photo_23-2148532584.jpg",
+    imageAlt: "Handsome model posing for a photo",
   },
   {
     title: "Raw Expression",
