@@ -15,6 +15,7 @@ type HeroWordmarkDialProps = {
   exploreHref?: string;
   createText?: string;
   createHref?: string;
+  onCreateClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
   introDelay?: number;
   className?: string;
 };
@@ -30,11 +31,33 @@ export default function HeroWordmarkDial({
   exploreHref = "#work",
   createText = "CREATE WITH JABRIL",
   createHref = "#contact",
+  onCreateClick,
   introDelay = 0,
   className,
 }: HeroWordmarkDialProps) {
   const reduce = useReducedMotion();
   const [go, setGo] = useState(introDelay <= 0);
+
+  const handleCreateClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // Trigger the camera flash effect
+    window.dispatchEvent(new Event("camera:flash"));
+
+    if (onCreateClick) {
+      onCreateClick(e);
+      return;
+    }
+
+    if (createHref?.startsWith("#")) {
+      e.preventDefault();
+      const targetId = createHref.slice(1);
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.location.hash = createHref;
+      }
+    }
+  };
 
   useEffect(() => {
     if (go) return;
@@ -157,6 +180,7 @@ export default function HeroWordmarkDial({
                 </a>
                 <a
                   href={createHref}
+                  onClick={handleCreateClick}
                   className="btn-secondary group inline-flex items-center gap-3 px-6 py-3.5 border border-neutral-700 bg-[#151515]/80 backdrop-blur-md text-neutral-200 rounded-full text-xs tracking-wider uppercase font-mono font-medium hover:border-[#c8102e] hover:text-white transition-all duration-300 hover:scale-105"
                 >
                   <span>{createText}</span>
