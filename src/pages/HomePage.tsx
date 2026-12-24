@@ -7,7 +7,6 @@ import CreativeProcessSection from "@/components/sections/process/CreativeProces
 import ServicesSection from "@/components/sections/services/ServicesSection";
 import ContactFormSection from "@/components/sections/contact/ContactFormSection";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
-import ModelStage from "@/components/kit/ModelStage";
 import CameraFlashEffect from "@/components/ui/CameraFlashEffect";
 
 export default function HomePage() {
@@ -18,15 +17,7 @@ export default function HomePage() {
       {/* Camera Shoot Flash Effect on initial page load */}
       <CameraFlashEffect />
 
-      {/* 3D Sony Camera locked to Hero column only */}
-      <ModelStage
-        src="https://storage.googleapis.com/webild/default/models/rev-camera/model.2ff7b8bc68ec.glb"
-        float={0}
-        pointer={0}
-        autoRotate={0}
-      />
-
-      {/* 1. HERO SECTION: 3D Camera anchored in right column */}
+      {/* 1. HERO SECTION: Rebuilt with MirrorStage 3D Product & Glossy Reflection */}
       <div id="hero" data-webild-section="HeroWordmarkDial" data-webild-section-id="HeroWordmarkDial-1" data-section="hero">
         <HeroWordmarkDial
           title="UNDEFINED VISUALS"
@@ -36,13 +27,6 @@ export default function HomePage() {
           exploreHref="#work"
           createText="CREATE WITH JABRIL"
           createHref="#contact"
-          model={{
-            x: 0.35,
-            rx: 6,
-            ry: -25,
-            scale: 0.85,
-            sm: { x: 0, rx: 4, ry: -15, scale: 0.7 },
-          }}
         />
       </div>
 
