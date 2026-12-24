@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { modelChapter, type ModelChapter } from "@/components/kit/modelPose";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -16,6 +17,7 @@ type HeroWordmarkDialProps = {
   createHref?: string;
   introDelay?: number;
   className?: string;
+  model?: ModelChapter;
 };
 
 const EXPO = [0.19, 1, 0.22, 1] as const;
@@ -31,6 +33,7 @@ export default function HeroWordmarkDial({
   createHref = "#contact",
   introDelay = 0,
   className,
+  model,
 }: HeroWordmarkDialProps) {
   const reduce = useReducedMotion();
   const [go, setGo] = useState(introDelay <= 0);
@@ -51,7 +54,17 @@ export default function HeroWordmarkDial({
   return (
     <section
       id={id}
-      data-model='[{"rx":6,"ry":-25,"scale":0.92,"sm":{"rx":4,"ry":-15,"scale":0.72}}]'
+      {...modelChapter(
+        model ?? [
+          {
+            x: 0.35,
+            rx: 6,
+            ry: -25,
+            scale: 0.85,
+            sm: { x: 0, rx: 4, ry: -15, scale: 0.7 },
+          },
+        ]
+      )}
       aria-label="Undefined Visuals Hero"
       className={cn(
         "relative flex min-h-[90svh] w-full flex-col justify-center overflow-hidden bg-[#080808] px-[var(--gutter)] py-20 text-foreground lg:min-h-svh lg:py-24",

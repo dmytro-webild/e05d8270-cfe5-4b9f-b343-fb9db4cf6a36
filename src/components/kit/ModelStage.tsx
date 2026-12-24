@@ -59,7 +59,7 @@ type ModelStageProps = {
   scale?: number;
   skipIntro?: boolean;
 } & ({ src?: string; model?: never } | { model: ReactNode; src?: never });
-type RigProps = { store: Store; node?: string; size: number; finishes: Finishes; hide: string[]; motion?: Motion; idle: Motion; zoom?: number };
+type RigProps = { store: Store; node?: string; size: number; finishes: Finishes; hide: string[]; motion?: Motion; idle: Motion; zoom?: number; float?: number; pointer?: number };
 
 const DEFAULTS: Pose = {
   x: 0,
@@ -469,7 +469,7 @@ function CodeModel({ model, ...rest }: RigProps & { model: ReactNode }) {
   );
 }
 
-function Rig({ store, source, build, look, node, size, finishes, hide, motion: fixedMotion, idle, zoom = 1 }: RigProps & { source: THREE.Object3D; build?: number; look?: Look }) {
+function Rig({ store, source, build, look, node, size, finishes, hide, motion: fixedMotion, idle, zoom = 1, float = 0, pointer = 0 }: RigProps & { source: THREE.Object3D; build?: number; look?: Look }) {
   const rig = useMemo(() => {
     if (build === undefined) return buildRig(source, node, size, finishes, hide, false, look);
     const hit = owned.get(source);
@@ -643,13 +643,15 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
     root.visible = W > 0.01;
     const restUpp = (2 * Math.max(0.5, radius - restZ) * Math.tan((fov * DEG) / 2)) / vh;
     const t = state.clock.getElapsedTime();
-    const fl = CALM?.matches ? 0 : tilt * (1 - F) * (root.visible ? 1 : 0);
+    const floatVal = motion?.float ?? float ?? 0;
+    const pointerVal = motion?.pointer ?? pointer ?? 0;
+    const fl = CALM?.matches ? 0 : floatVal * tilt * (1 - F) * (root.visible ? 1 : 0);
     let scale: number;
     if (motion) {
       const spot = vw < 880 ? motion.sm : motion.lg;
       const reach = spot.scale * Math.min(vw, vh) * pose.scale * restUpp;
-      const drift = fl * motion.float;
-      const lean = tilt * motion.pointer;
+      const drift = fl;
+      const lean = tilt * pointerVal;
       if (!CALM?.matches && root.visible) store.spin += dt * motion.spin;
       const sc = motion.scroll;
       const p = sc && !CALM?.matches ? clamp01(store.smooth / Math.max(1, store.max)) : 0;
@@ -669,10 +671,14 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
     } else {
       scale = (fit * restUpp) / size;
       const bob = Math.sin(t * 0.9) * 0.025 * scale * size * fl;
-      root.position.set(pose.x + ax * upp + store.px * 0.06 * tilt, pose.y - ay * upp - store.py * 0.04 * tilt + bob, z);
+      root.position.set(
+        pose.x + ax * upp + store.px * 0.06 * tilt * pointerVal,
+        pose.y - ay * upp - store.py * 0.04 * tilt * pointerVal + bob,
+        z,
+      );
       root.rotation.set(
-        (pose.rx - 54 * fly + store.py * 3 * tilt + Math.cos(t * 0.35) * 2.5 * fl) * rig.pitch * DEG,
-        (pose.ry + 81 * fly + store.px * 5 * tilt + Math.sin(t * 0.3) * 3.5 * fl) * DEG,
+        (pose.rx - 54 * fly + store.py * 3 * tilt * pointerVal + Math.cos(t * 0.35) * 2.5 * fl) * rig.pitch * DEG,
+        (pose.ry + 81 * fly + store.px * 5 * tilt * pointerVal + Math.sin(t * 0.3) * 3.5 * fl) * DEG,
         (pose.rz + Math.sin(t * 0.25) * 1.2 * fl) * DEG,
       );
       if (fl > 0.001) moving = true;

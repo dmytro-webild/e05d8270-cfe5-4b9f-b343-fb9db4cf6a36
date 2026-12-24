@@ -17,6 +17,9 @@ export default function HomePage() {
       {/* Persistent 3D Sony Camera Stage */}
       <ModelStage
         src="https://storage.googleapis.com/webild/default/models/rev-camera/model.2ff7b8bc68ec.glb"
+        float={0}
+        pointer={0}
+        autoRotate={0}
       />
 
       {/* 1. HERO SECTION */}
@@ -29,6 +32,13 @@ export default function HomePage() {
           exploreHref="#work"
           createText="CREATE WITH JABRIL"
           createHref="#contact"
+          model={{
+            x: 0.35,
+            rx: 6,
+            ry: -25,
+            scale: 0.85,
+            sm: { x: 0, rx: 4, ry: -15, scale: 0.7 },
+          }}
         />
       </div>
 
@@ -42,7 +52,6 @@ export default function HomePage() {
             rx: 12,
             ry: 160,
             scale: 0.8,
-            x: -0.32,
           }}
           media="model"
         />
@@ -61,7 +70,6 @@ export default function HomePage() {
             rx: 5,
             ry: 290,
             scale: 0.82,
-            x: 0.32,
           }}
           media="model"
         />
@@ -77,7 +85,6 @@ export default function HomePage() {
             rx: -10,
             ry: 400,
             scale: 0.85,
-            x: -0.35,
           }}
           media="model"
         />
@@ -93,7 +100,6 @@ export default function HomePage() {
             rx: 15,
             ry: 510,
             scale: 0.8,
-            x: 0.35,
           }}
           media="model"
         />
@@ -108,7 +114,6 @@ export default function HomePage() {
             rx: -8,
             ry: 610,
             scale: 0.82,
-            x: -0.3,
           }}
           media="model"
         />
@@ -124,7 +129,6 @@ export default function HomePage() {
             rx: -15,
             ry: 710,
             scale: 0.75,
-            x: 0.32,
           }}
           media="model"
         />
