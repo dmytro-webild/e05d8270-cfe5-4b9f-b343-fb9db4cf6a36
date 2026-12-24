@@ -8,13 +8,17 @@ import ServicesSection from "@/components/sections/services/ServicesSection";
 import ContactFormSection from "@/components/sections/contact/ContactFormSection";
 import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
 import ModelStage from "@/components/kit/ModelStage";
+import CameraFlashEffect from "@/components/ui/CameraFlashEffect";
 
 export default function HomePage() {
   return (
     <>
       <ScrollToneBackdrop />
 
-      {/* Persistent 3D Sony Camera Stage */}
+      {/* Camera Shoot Flash Effect on initial page load */}
+      <CameraFlashEffect />
+
+      {/* 3D Sony Camera locked to Hero column only */}
       <ModelStage
         src="https://storage.googleapis.com/webild/default/models/rev-camera/model.2ff7b8bc68ec.glb"
         float={0}
@@ -22,7 +26,7 @@ export default function HomePage() {
         autoRotate={0}
       />
 
-      {/* 1. HERO SECTION */}
+      {/* 1. HERO SECTION: 3D Camera anchored in right column */}
       <div id="hero" data-webild-section="HeroWordmarkDial" data-webild-section-id="HeroWordmarkDial-1" data-section="hero">
         <HeroWordmarkDial
           title="UNDEFINED VISUALS"
@@ -48,12 +52,7 @@ export default function HomePage() {
           label="FEATURED WORK"
           title="BEYOND THE FRAME"
           description="A curated selection of cinematic motion, high-end editorial stills, and visual storytelling by Jabril Rowe."
-          model={{
-            rx: 12,
-            ry: 160,
-            scale: 0.8,
-          }}
-          media="model"
+          media="image"
         />
       </div>
 
@@ -66,12 +65,7 @@ export default function HomePage() {
           bio="Jabril Rowe is the creative force behind Undefined Visuals. Through photography and filmmaking, he transforms moments, ideas, and emotions into imagery that stays with you. His approach puts storytelling, intention, and perspective at the center of every frame."
           ctaText="WORK WITH JABRIL"
           ctaHref="#contact"
-          model={{
-            rx: 5,
-            ry: 290,
-            scale: 0.82,
-          }}
-          media="model"
+          media="image"
         />
       </div>
 
@@ -81,12 +75,7 @@ export default function HomePage() {
           counter="01 // PHOTOGRAPHY"
           headline="MORE THAN A MOMENT"
           description="Capturing emotion, raw light, and distinct human character. Every image is color-graded with precision."
-          model={{
-            rx: -10,
-            ry: 400,
-            scale: 0.85,
-          }}
-          media="model"
+          media="image"
         />
       </div>
 
@@ -96,12 +85,7 @@ export default function HomePage() {
           counter="02 // CINEMATOGRAPHY"
           headline="STORIES IN MOTION"
           description="Visual stories built on motion, pace, and conviction. Prioritizing genuine storytelling and atmospheric visuals."
-          model={{
-            rx: 15,
-            ry: 510,
-            scale: 0.8,
-          }}
-          media="model"
+          media="image"
         />
       </div>
 
@@ -110,12 +94,7 @@ export default function HomePage() {
         <CreativeProcessSection
           counter="03 // CREATIVE PROCESS"
           headline="FROM VISION TO FRAME"
-          model={{
-            rx: -8,
-            ry: 610,
-            scale: 0.82,
-          }}
-          media="model"
+          media="image"
         />
       </div>
 
@@ -125,12 +104,7 @@ export default function HomePage() {
           counter="04 // SERVICES"
           headline="OUR SERVICES"
           description="Tailored visual solutions built for emotional impact and aesthetic rigor. Inquire for scope and availability."
-          model={{
-            rx: -15,
-            ry: 710,
-            scale: 0.75,
-          }}
-          media="model"
+          media="image"
         />
       </div>
 
@@ -140,12 +114,7 @@ export default function HomePage() {
           counter="05 // INQUIRIES & BOOKING"
           headline="YOUR STORY STARTS HERE"
           description="Ready to create visual imagery without limits? Fill out the form below with your project concept, target dates, and scope."
-          model={{
-            rx: -12,
-            ry: 810,
-            scale: 0.78,
-          }}
-          media="model"
+          media="image"
         />
       </div>
     </>

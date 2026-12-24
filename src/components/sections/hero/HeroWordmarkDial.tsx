@@ -162,15 +162,30 @@ export default function HeroWordmarkDial({
         {/* RIGHT COLUMN: 45% Width - Dedicated 3D Sony Camera Anchor */}
         <div className="relative flex w-full items-center justify-center lg:w-[45%]">
           {/* Subtle Frame & Rim Lighting Highlight behind Camera Anchor */}
-          <div className="relative flex h-[22rem] w-full max-w-lg items-center justify-center rounded-2xl border border-neutral-900/60 bg-[#151515]/30 p-6 backdrop-blur-sm sm:h-[26rem] lg:h-[32rem]">
+          <div
+            onClick={() => window.dispatchEvent(new Event("camera:flash"))}
+            className="group relative flex h-[22rem] w-full max-w-lg cursor-pointer items-center justify-center rounded-2xl border border-neutral-900/60 bg-[#151515]/30 p-6 backdrop-blur-sm sm:h-[26rem] lg:h-[32rem] transition-all duration-300 hover:border-[#c8102e]/60"
+            title="Click to trigger camera flash shoot"
+          >
             {/* Cinematic Red Rim Backlight */}
             <div className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-tr from-[#c8102e]/10 via-transparent to-[#ed1c24]/5 opacity-80" />
             
             {/* Corner Crosshair Accents */}
-            <div className="pointer-events-none absolute left-3 top-3 font-mono text-[9px] text-[#c8102e]/50">+[CAM_01]</div>
-            <div className="pointer-events-none absolute right-3 top-3 font-mono text-[9px] text-neutral-600">35MM / FULL FRAME</div>
-            <div className="pointer-events-none absolute bottom-3 left-3 font-mono text-[9px] text-neutral-600">SONY ALPHA</div>
-            <div className="pointer-events-none absolute bottom-3 right-3 font-mono text-[9px] text-[#c8102e]/50">READY</div>
+            <div className="pointer-events-none absolute left-3 top-3 font-mono text-[9px] text-[#c8102e]">+[CAM_01] LOCKED</div>
+            <div className="pointer-events-none absolute right-3 top-3 font-mono text-[9px] text-neutral-400">35MM / FULL FRAME</div>
+            <div className="pointer-events-none absolute bottom-3 left-3 font-mono text-[9px] text-neutral-400">SONY ALPHA</div>
+            
+            {/* Trigger Flash Badge */}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                window.dispatchEvent(new Event("camera:flash"));
+              }}
+              className="absolute bottom-3 right-3 font-mono text-[10px] text-[#ed1c24] bg-[#c8102e]/15 border border-[#c8102e]/40 px-2 py-0.5 rounded flex items-center gap-1 group-hover:bg-[#c8102e] group-hover:text-white transition-colors"
+            >
+              <span>⚡</span> SNAP FLASH
+            </button>
 
             {/* The 3D Model Target Anchor */}
             <div
