@@ -117,6 +117,7 @@ export default function MirrorStage({
       return;
     }
     renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMappingExposure = 1.2;
     renderer.autoClear = false;
     const canvas = renderer.domElement;
     canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%";
@@ -125,6 +126,20 @@ export default function MirrorStage({
     const scene = new THREE.Scene();
     scene.environment = studioLight(renderer);
     scene.environmentIntensity = light;
+
+    // Direct lighting accents for crisp highlights and high-definition surface detail
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+    keyLight.position.set(4, 6, 8);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xc8102e, 1.8);
+    rimLight.position.set(-6, 3, -5);
+    scene.add(rimLight);
+
+    const fillLight = new THREE.DirectionalLight(0xffffff, 0.5);
+    fillLight.position.set(-3, -2, 6);
+    scene.add(fillLight);
+
     const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 200);
     camera.position.z = DISTANCE;
     const flip = new THREE.Group();
@@ -147,7 +162,7 @@ export default function MirrorStage({
 
     const probe: THREE.Vector3[] = [];
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-    let ratio = Math.min(window.devicePixelRatio || 1, window.innerWidth < 880 ? 1.5 : 1.75);
+    let ratio = Math.min(window.devicePixelRatio || 1, window.innerWidth < 880 ? 2 : 2.5);
     let model: THREE.Object3D | null = null;
     let tall = 1;
     let wide = 1;
@@ -165,8 +180,8 @@ export default function MirrorStage({
       h = Math.max(1, host.clientHeight);
       renderer.setPixelRatio(ratio);
       renderer.setSize(w, h, false);
-      shade.setSize(Math.ceil(w / 4), Math.ceil(h / 4));
-      mirror.setSize(Math.ceil(w * ratio * 0.5), Math.ceil(h * ratio * 0.5));
+      shade.setSize(Math.ceil(w / 2), Math.ceil(h / 2));
+      mirror.setSize(Math.ceil(w * ratio), Math.ceil(h * ratio));
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       shadow.material.uniforms.uAspect.value = w / h;
@@ -277,6 +292,36 @@ export default function MirrorStage({
           disposeModel(built);
           return;
         }
+
+        const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+        built.traverse((node) => {
+          const mesh = node as THREE.Mesh;
+          if (!mesh.isMesh) return;
+
+          const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+          materials.forEach((mat) => {
+            if (!mat) return;
+            Object.keys(mat).forEach((key) => {
+              const tex = (mat as unknown as Record<string, unknown>)[key];
+              if (tex && tex instanceof THREE.Texture) {
+                tex.anisotropy = maxAnisotropy;
+                tex.minFilter = THREE.LinearMipmapLinearFilter;
+                tex.magFilter = THREE.LinearFilter;
+                tex.generateMipmaps = true;
+                tex.needsUpdate = true;
+              }
+            });
+
+            if ("envMapIntensity" in mat) {
+              (mat as THREE.MeshStandardMaterial).envMapIntensity = 1.4;
+            }
+            if ("roughness" in mat && typeof (mat as THREE.MeshStandardMaterial).roughness === "number") {
+              (mat as THREE.MeshStandardMaterial).roughness = Math.max(0.04, (mat as THREE.MeshStandardMaterial).roughness * 0.85);
+            }
+            mat.needsUpdate = true;
+          });
+        });
+
         built.updateMatrixWorld(true);
         const bounds = new THREE.Box3().setFromObject(built, true);
         const centre = bounds.getCenter(new THREE.Vector3());
